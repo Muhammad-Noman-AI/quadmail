@@ -17,3 +17,5 @@ jobs:
       - run: pnpm cf-typegen
       - run: pnpm check
       - run: pnpm build
+      # A "Deploy to Cloudflare" copy has no .github/ folder; the build must not need it.
+      - run: rm -rf .github && pnpm build

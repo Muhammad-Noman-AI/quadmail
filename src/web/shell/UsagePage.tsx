@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import type { Usage } from "../../shared/types";
 import { api, ApiError } from "../api";
 import { formatBytes } from "../format";
-// The workflow a Deploy-button copy needs; Cloudflare does not copy .github/ into it.
-import updateWorkflow from "../../../.github/workflows/update.yml?raw";
+// The workflow a Deploy-button copy needs. Cloudflare does not copy .github/ into it, so the app cannot
+// import it from there: this is a second copy, and update-workflow.test.ts keeps the two identical.
+import updateWorkflow from "./update-workflow.yml?raw";
 
 const WARN_AT = 0.8;
 
