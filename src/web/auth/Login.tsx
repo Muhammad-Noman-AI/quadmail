@@ -49,13 +49,14 @@ export function Login({ onSignedIn, notice }: { onSignedIn: () => void; notice?:
           <>
             <label className="block space-y-1 text-sm">
               <span className="text-neutral-700 dark:text-neutral-300">Email</span>
-              <input className={input} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input className={input} type="email" name="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
             </label>
             <label className="block space-y-1 text-sm">
               <span className="text-neutral-700 dark:text-neutral-300">Password</span>
               <input
                 className={input}
                 type="password"
+                name="password"
                 autoComplete="current-password"
                 required
                 value={password}
@@ -71,7 +72,9 @@ export function Login({ onSignedIn, notice }: { onSignedIn: () => void; notice?:
             <span className="text-neutral-700 dark:text-neutral-300">Authentication code</span>
             <input
               className={`${input} tracking-[0.3em]`}
+              name="code"
               inputMode="numeric"
+              spellCheck={false}
               autoComplete="one-time-code"
               pattern="\d{6}"
               maxLength={6}

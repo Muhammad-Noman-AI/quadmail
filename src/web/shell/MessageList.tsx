@@ -96,7 +96,7 @@ export function MessageList({
 
       <ul className="min-h-0 flex-1 overflow-y-auto">
         {items.map((message) => (
-          <li key={message.id} className={`flex gap-2 border-b border-neutral-100 px-3 py-2 dark:border-neutral-900 ${message.id === selectedId ? "bg-blue-50 dark:bg-blue-950/40" : "hover:bg-neutral-100 dark:hover:bg-neutral-900"}`}>
+          <li key={message.id} className={`flex gap-2 border-b border-l-2 border-b-neutral-100 px-3 py-2 dark:border-b-neutral-900 ${message.id === selectedId ? "border-l-blue-600 bg-blue-50 dark:bg-blue-950/40" : "border-l-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900"}`}>
             <div className="flex flex-col items-center gap-1 pt-0.5">
               <input type="checkbox" aria-label="Select" checked={checked.has(message.id)} onChange={() => toggle(message.id)} />
               <button
@@ -107,15 +107,15 @@ export function MessageList({
                 ★
               </button>
             </div>
-            <a href={viewHash(view, message.id)} className="min-w-0 flex-1">
+            <a href={viewHash(view, message.id)} aria-current={message.id === selectedId ? "true" : undefined} className="min-w-0 flex-1 rounded-sm">
               <div className="flex items-baseline justify-between gap-2">
                 <span className={`truncate text-sm ${message.isRead ? "text-neutral-600 dark:text-neutral-400" : "font-semibold"}`}>
                   {message.direction === "out" ? `To: ${message.to.map(displayAddress).join(", ") || "(no recipients)"}` : displayAddress(message.from)}
                 </span>
-                <span className="shrink-0 text-xs text-neutral-500">{shortDate(message.receivedAt)}</span>
+                <span className="shrink-0 text-xs tabular-nums text-neutral-500">{shortDate(message.receivedAt)}</span>
               </div>
               <div className={`truncate text-sm ${message.isRead ? "text-neutral-600 dark:text-neutral-400" : "font-medium"}`}>
-                {message.hasAttachments && <span aria-label="Has attachments">📎 </span>}
+                {message.hasAttachments && <span role="img" aria-label="Has attachments">📎 </span>}
                 {message.subject || "(no subject)"}
               </div>
               <div className="flex items-center gap-1 truncate text-xs text-neutral-500">
@@ -131,8 +131,8 @@ export function MessageList({
             </a>
           </li>
         ))}
-        {!items.length && !loading && <li className="p-6 text-center text-sm text-neutral-400">No messages</li>}
-        {loading && <li className="p-6 text-center text-sm text-neutral-400">Loading…</li>}
+        {!items.length && !loading && <li className="p-6 text-center text-sm text-neutral-500">{view.kind === "search" ? "No messages match this search." : view.kind === "folder" && view.folder === "inbox" ? "Your inbox is empty." : "No messages here."}</li>}
+        {loading && <li className="p-6 text-center text-sm text-neutral-500" role="status">Loading…</li>}
         {hasMore && !loading && (
           <li className="p-3 text-center">
             <button className={button} onClick={onLoadMore}>Load more</button>

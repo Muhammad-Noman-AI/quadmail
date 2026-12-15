@@ -2,3 +2,65 @@
 
 /* Dark mode follows the `dark` class on <html> (src/web/theme.ts), not only the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Native controls (scrollbars, selects, date pickers) follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  /* One visible keyboard-focus ring for everything. Fields that draw their own ring use `outline-none` and win over this. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+  .dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: #60a5fa;
+  }
+
+  /* No double-tap-zoom delay on touch; a pointer cursor on enabled buttons. */
+  :where(a, button, select, summary, input[type="checkbox"]) {
+    touch-action: manipulation;
+  }
+  :where(button:not(:disabled), select:not(:disabled), summary) {
+    cursor: pointer;
+  }
+  :where(a, button) {
+    transition-property: background-color, color, border-color;
+    transition-duration: 120ms;
+  }
+
+  /* Short headings do not leave a single word on the last line. */
+  :where(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Visually hidden until focused: the "skip to messages" link for keyboard users. */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 60;
+  border-radius: 0.5rem;
+  background: #2563eb;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #fff;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}

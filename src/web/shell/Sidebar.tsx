@@ -66,7 +66,7 @@ export function Sidebar({
     }`;
 
   return (
-    <nav className={`w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-neutral-200 p-3 dark:border-neutral-800 ${className}`}>
+    <nav aria-label="Mailbox" className={`w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-neutral-200 p-3 dark:border-neutral-800 ${className}`}>
       <button onClick={onCompose} className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
         Compose
       </button>
@@ -75,9 +75,9 @@ export function Sidebar({
           const count = entry.countKey ? counts[entry.countKey] : undefined;
           return (
             <li key={entry.label}>
-              <a href={viewHash(entry.view)} className={item(sameView(entry.view, view))}>
+              <a href={viewHash(entry.view)} aria-current={sameView(entry.view, view) ? "page" : undefined} className={item(sameView(entry.view, view))}>
                 {entry.label}
-                {count ? <span className="text-xs text-neutral-500">{count}</span> : null}
+                {count ? <span className="text-xs tabular-nums text-neutral-500">{count}</span> : null}
               </a>
             </li>
           );
@@ -97,7 +97,7 @@ export function Sidebar({
               value={name}
               maxLength={40}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Label name"
+              aria-label="Label name" name="label" autoComplete="off" placeholder="Label name…"
               className="w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-sm dark:border-neutral-700 dark:bg-neutral-900"
             />
             {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
@@ -108,16 +108,16 @@ export function Sidebar({
             const labelView: View = { kind: "label", labelId: label.id };
             return (
               <li key={label.id}>
-                <a href={viewHash(labelView)} className={item(sameView(labelView, view))}>
+                <a href={viewHash(labelView)} aria-current={sameView(labelView, view) ? "page" : undefined} className={item(sameView(labelView, view))}>
                   <span className="flex items-center gap-2 truncate">
-                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: label.color ?? "#9ca3af" }} />
+                    <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: label.color ?? "#9ca3af" }} />
                     {label.name}
                   </span>
                 </a>
               </li>
             );
           })}
-          {!labels.length && !adding && <li className="px-3 text-xs text-neutral-400">No labels yet</li>}
+          {!labels.length && !adding && <li className="px-3 text-xs text-neutral-500">No labels yet</li>}
         </ul>
       </div>
       <div className="mt-auto space-y-0.5">

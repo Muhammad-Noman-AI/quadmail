@@ -297,7 +297,7 @@ function Configure({ status, reload }: { status: SetupStatus; reload: () => Prom
           }}
           className="flex flex-wrap gap-2"
         >
-          <input className={`${input} flex-1 font-mono`} type="password" autoComplete="off" required placeholder="re_..." value={key} onChange={(e) => setKey(e.target.value)} />
+          <input className={`${input} flex-1 font-mono`} type="password" autoComplete="off" required placeholder="re_…" spellCheck={false} value={key} onChange={(e) => setKey(e.target.value)} />
           <button disabled={busy} className={primary}>{busy ? "Connecting…" : "Connect"}</button>
         </form>
         <ErrorNote text={error} />

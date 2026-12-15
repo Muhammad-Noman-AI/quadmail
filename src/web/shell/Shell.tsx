@@ -252,6 +252,9 @@ export function Shell({ me, onSignedOut, onMeChanged }: { me: Me; onSignedOut: (
 
   return (
     <div className="flex h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>
+        Skip to content
+      </a>
       <header className="flex items-center gap-3 border-b border-neutral-200 px-4 py-2 dark:border-neutral-800">
         <button onClick={() => setMenuOpen(true)} aria-label="Open menu" className="rounded-lg px-2 py-1 text-lg leading-none hover:bg-neutral-200 md:hidden dark:hover:bg-neutral-800">
           ☰
@@ -271,8 +274,13 @@ export function Shell({ me, onSignedOut, onMeChanged }: { me: Me; onSignedOut: (
             type="search"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Search mail (from: to: has:attachment before:2026-01-01 after: in:archive)"
-            className="w-full max-w-2xl rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-500 dark:border-neutral-800 dark:bg-neutral-900"
+            aria-label="Search mail"
+            title="Search with from: to: has:attachment before:2026-01-01 after: in:archive"
+            name="q"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Search mail…"
+            className="w-full max-w-2xl rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-neutral-800 dark:bg-neutral-900"
           />
         </form>
         <button onClick={() => openCompose(null)} className="rounded-lg bg-blue-600 px-3 py-1 text-sm font-medium text-white md:hidden">
@@ -296,7 +304,7 @@ export function Shell({ me, onSignedOut, onMeChanged }: { me: Me; onSignedOut: (
         </div>
       )}
 
-      <div className="flex min-h-0 flex-1">
+      <div id="main" tabIndex={-1} className="flex min-h-0 flex-1 outline-none">
         <Sidebar
           view={view}
           labels={labels}
@@ -307,7 +315,7 @@ export function Shell({ me, onSignedOut, onMeChanged }: { me: Me; onSignedOut: (
           className={messageId || compose ? "hidden lg:flex" : "hidden md:flex"}
         />
         {menuOpen && (
-          <div className="fixed inset-0 z-40 flex md:hidden" role="dialog" aria-label="Menu">
+          <div className="fixed inset-0 z-40 flex overscroll-contain md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
             <Sidebar
               view={view}
               labels={labels}
@@ -362,7 +370,7 @@ export function Shell({ me, onSignedOut, onMeChanged }: { me: Me; onSignedOut: (
       </div>
 
       {showHelp && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-label="Keyboard shortcuts" onClick={() => setShowHelp(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" onClick={() => setShowHelp(false)}>
           <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl dark:bg-neutral-900" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold">Keyboard shortcuts</h2>
